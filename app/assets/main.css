@@ -1,0 +1,412 @@
+html,
+body,
+#__nuxt {
+  margin: 0;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  /* ========= IMAGE FILES ========= */
+  --avatar-image: url("/images/avatar.png");
+  --hero-bg-image: url("/images/hero-bg.png");
+}
+
+body {
+  background: #050505;
+  color: white;
+  font-family: Inter, sans-serif;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgba(5, 5, 5, 0.75),
+      rgba(5, 5, 5, 0.9)
+    ),
+    var(--hero-bg-image);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: white;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+
+  width: 700px;
+  height: 700px;
+
+  top: -350px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(220, 38, 38, 0.25),
+      transparent 70%
+    );
+
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  right: -100px;
+  bottom: -100px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(220, 38, 38, 0.2),
+      transparent 70%
+    );
+
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+/* =========================
+   PAGE BACKGROUND
+========================= */
+
+.page-bg {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  padding-top: 40px;
+  padding-bottom: 40px;
+
+  background:
+    linear-gradient(
+      rgba(5, 5, 5, 0.75),
+      rgba(5, 5, 5, 0.9)
+    ),
+    var(--hero-bg-image);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: white;
+}
+
+.page-bg::before {
+  content: "";
+  position: absolute;
+
+  width: 700px;
+  height: 700px;
+
+  top: -350px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(220, 38, 38, 0.25),
+      transparent 70%
+    );
+
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.page-bg::after {
+  content: "";
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  right: -100px;
+  bottom: -100px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(220, 38, 38, 0.2),
+      transparent 70%
+    );
+
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+/* =========================
+   GRID OVERLAY
+========================= */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(248, 246, 246, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.03) 1px,
+      transparent 1px
+    );
+
+  background-size: 40px 40px;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* =========================
+   PAGE CONTENT LAYER
+========================= */
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.page-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.v-app-bar {
+  background: rgba(5, 5, 5, 0.75) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.app-title {
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: white;
+
+  text-shadow:
+    0 0 10px rgba(220, 38, 38, 0.8),
+    0 0 20px rgba(220, 38, 38, 0.5);
+
+  transition: all 0.3s ease;
+}
+
+.app-title:hover {
+  text-shadow:
+    0 0 15px rgba(220, 38, 38, 1),
+    0 0 30px rgba(220, 38, 38, 0.7);
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: white !important;
+
+  text-shadow:
+    0 0 8px rgba(220, 38, 38, 0.8);
+}
+
+/* =========================
+   HERO TEXT
+========================= */
+
+.glow {
+  text-shadow:
+    0 0 10px rgba(220, 38, 38, 0.8),
+    0 0 20px rgba(220, 38, 38, 0.5),
+    0 0 40px rgba(220, 38, 38, 0.3);
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 1px;
+}
+
+/* =========================
+   AVATAR
+========================= */
+
+.profile-avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+
+  background-image: var(--avatar-image);
+  background-size: cover;
+  background-position: center;
+
+  border: 3px solid rgba(220, 38, 38, 0.5);
+
+  box-shadow:
+    0 0 20px rgba(220, 38, 38, 0.5),
+    0 0 40px rgba(220, 38, 38, 0.25);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.03);
+
+  box-shadow:
+    0 0 30px rgba(220, 38, 38, 0.7),
+    0 0 60px rgba(220, 38, 38, 0.35);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.v-card {
+  background: rgba(255, 255, 255, 0.05) !important;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(220, 38, 38, 0.15) !important;
+  border-radius: 20px !important;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.v-card:hover {
+  transform: translateY(-6px);
+
+  box-shadow:
+    0 10px 30px rgba(220, 38, 38, 0.2);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.v-btn {
+  text-transform: none !important;
+}
+
+/* =========================
+   SECTION TITLES
+========================= */
+
+.section-title {
+  font-weight: 700;
+  color: white;
+
+  text-shadow:
+    0 0 10px rgba(220, 38, 38, 0.4);
+}
+
+/* =========================
+   SCROLL INDICATOR
+========================= */
+
+.scroll-indicator {
+  color: rgba(255,255,255,.6);
+  animation: floatDown 2s ease-in-out infinite;
+}
+
+@keyframes floatDown {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* =========================
+   VIDEO SECTION
+========================= */
+
+.video-thumbnail {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* =========================
+   GAME CARDS
+========================= */
+
+.game-card h3 {
+  color: #ffffff;
+}
+
+.game-card p {
+  color: rgba(255,255,255,.85);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.v-footer {
+  background: transparent !important;
+}
+
+.footer-text {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* =========================
+   SELECTION COLOR
+========================= */
+
+::selection {
+  background: rgba(220, 38, 38, 0.4);
+  color: white;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery-card {
+  overflow: hidden;
+}
+
+.gallery-card .v-img {
+  transition: transform 0.4s ease;
+}
+
+.gallery-card:hover .v-img {
+  transform: scale(1.08);
+}
